@@ -10,4 +10,4 @@ The following (breaking) changes have been made in v2.0 (see 'Refactoring' branc
 * `DynamicModel.SaveAsNew(params object[])` has been added. This method acts like `DynamicModel.Save(params object[])` but creates `insert` statements for each element, regardless whether it has a pk field set or not. If the PK field is sequenced/identity, the value inserted isn't read back.  
 * (Oracle) the `DynamicModel` ctor parameter `sequence` is now called `primaryKeyFieldSequenceName`.
 * `DynamicModel.ValidateIsCurrency` has been removed as its original code was buggy and it's not really testing for currency, but for decimal and doesn't do a scale check (i.o.w.: everyone who uses it runs into bugs). See issue #233
-
+* `DynamicModel.ConnectionString` property has been added, to set the connection string at runtime without using a config file. 
